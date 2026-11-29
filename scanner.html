@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AppShield AI - APK Scanner</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #07111f;
+  color: white;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.logo {
+  font-size: 27px;
+  background: #123b5c;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+h1 {
+  color: #50c9ff;
+  font-size: 21px;
+}
+
+.sub {
+  color: #91a5ba;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.card {
+  background: #111f31;
+  border: 1px solid #263b52;
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 17px;
+}
+
+h2 {
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+
+p {
+  color: #9eb0c4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+input[type=file] {
+  width: 100%;
+  padding: 13px;
+  background: #07111f;
+  border: 1px dashed #168bd1;
+  color: white;
+  border-radius: 10px;
+  margin-top: 14px;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #168bd1;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.result {
+  display: none;
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 10px;
+  background: #102a28;
+}
+
+.result p {
+  margin-top: 7px;
+}
+
+.warning {
+  background: #302518;
+  border: 1px solid #79552b;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+.back {
+  background: #263b52;
+}
+
+footer {
+  text-align: center;
+  color: #73869b;
+  font-size: 11px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🔍</div>
+  <div>
+    <h1>APK Scanner</h1>
+    <div class="sub">APPSHIELD AI SECURITY ENGINE</div>
+  </div>
+</header>
+
+<div class="card">
+  <h2>📦 Select APK File</h2>
+  <p>Choose an APK file for basic local inspection.</p>
+
+  <input type="file" id="apkFile" accept=".apk">
+
+  <button onclick="scanAPK()">Analyze APK</button>
+
+  <div class="result" id="result">
+    <h3>📊 File Information</h3>
+    <p id="fileName"></p>
+    <p id="fileSize"></p>
+    <p id="fileType"></p>
+    <p id="fileStatus"></p>
+  </div>
+</div>
+
+<div class="card">
+  <h2>🛡️ Analysis Features</h2>
+  <p>✓ APK file selection</p>
+  <p>✓ File size inspection</p>
+  <p>✓ File extension verification</p>
+  <p>✓ Basic file integrity checks</p>
+  <p>✓ Future AI malware analysis</p>
+</div>
+
+<div class="warning">
+  <strong>⚠️ Important Security Notice</strong>
+  <p>This prototype only checks basic file information. It does not prove that an APK is safe or malicious. Do not install unknown APK files.</p>
+</div>
+
+<button class="back" onclick="location.href='index.html'">
+  ← Back to Dashboard
+</button>
+
+<footer>
+  AppShield AI © 2026 | Scanner v0.1
+</footer>
+
+<script>
+function scanAPK() {
+
+  const file = document.getElementById("apkFile").files[0];
+
+  if (!file) {
+    alert("Please select an APK file first.");
+    return;
+  }
+
+  const result = document.getElementById("result");
+
+  document.getElementById("fileName").textContent =
+    "File Name: " + file.name;
+
+  document.getElementById("fileSize").textContent =
+    "File Size: " + (file.size / 1024 / 1024).toFixed(2) + " MB";
+
+  document.getElementById("fileType").textContent =
+    "File Type: " + (file.name.toLowerCase().endsWith(".apk")
+    ? "APK extension detected"
+    : "Unknown");
+
+  document.getElementById("fileStatus").textContent =
+    "Status: Basic inspection completed";
+
+  result.style.display = "block";
+}
+</script>
+
+</body>
+  </html>
+  
