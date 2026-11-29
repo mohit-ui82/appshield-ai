@@ -1,0 +1,167 @@
+
+:root {
+  --bg: #07111f;
+  --card: #111f31;
+  --border: #263b52;
+  --blue: #50c9ff;
+  --text: #ffffff;
+  --muted: #91a5ba;
+  --green: #49e6a2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.logo {
+  background: #123b5c;
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 25px;
+}
+
+h1 {
+  font-size: 23px;
+  color: var(--blue);
+}
+
+h2 {
+  font-size: 18px;
+  margin: 22px 0 14px;
+}
+
+h3 {
+  font-size: 16px;
+  margin-bottom: 9px;
+}
+
+p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.subtitle,
+.sub {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.card,
+.feature {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.status {
+  background: #102a28;
+  color: var(--green);
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+.status p {
+  color: var(--green);
+  font-weight: bold;
+  margin-top: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 13px;
+  background: #168bd1;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: 0.8;
+}
+
+input[type="file"] {
+  width: 100%;
+  padding: 13px;
+  background: var(--bg);
+  border: 1px dashed var(--blue);
+  color: white;
+  border-radius: 10px;
+  margin-top: 14px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.feature div {
+  font-size: 25px;
+  margin-bottom: 9px;
+}
+
+.feature p {
+  margin-top: 5px;
+}
+
+.result {
+  background: #102a28;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+.warning {
+  background: #302518;
+  border: 1px solid #79552b;
+  border-radius: 10px;
+  padding: 13px;
+  margin-top: 14px;
+}
+
+.back {
+  background: #263b52;
+}
+
+footer {
+  color: #73869b;
+  text-align: center;
+  font-size: 11px;
+  margin-top: 30px;
+}
+
+@media (max-width: 360px) {
+  body {
+    padding: 14px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+  }
